@@ -34,8 +34,9 @@ function isValidAudioUrl(value: unknown): boolean {
     const url = new URL(value)
 
     return (
-      url.protocol === 'https:' ||
-      url.protocol === 'http:'
+      (url.protocol === 'https:' ||
+       url.protocol === 'http:') &&
+      /\.(mp3|wav|ogg)$/i.test(url.pathname)
     )
   } catch {
     return false
